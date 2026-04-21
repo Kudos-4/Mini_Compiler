@@ -1,0 +1,8 @@
+// Test 3: Syntax errors only
+// Missing semicolons and a missing closing brace cause syntax errors.
+// All tokens are valid so there are no lexical errors.
+int main() {
+    int x = 5
+    int y = 10;
+    return x + y
+}

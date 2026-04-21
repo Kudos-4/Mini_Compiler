@@ -1,0 +1,10 @@
+// Test 2: Lexical errors only
+// Unrecognized characters on their own lines are reported and skipped,
+// leaving the rest of the token stream intact and parseable.
+int main() {
+    int x = 5;
+    @
+    int y = 10;
+    #
+    return x;
+}

@@ -1,0 +1,16 @@
+// Test 5: if/else and while statements
+// Exercises control flow: a while loop accumulates a sum,
+// then an if/else decides the return value based on the result.
+int main() {
+    int i = 0;
+    int sum = 0;
+    while (i < 10) {
+        sum = sum + i;
+        i = i + 1;
+    }
+    if (sum > 40) {
+        return 1;
+    } else {
+        return 0;
+    }
+}

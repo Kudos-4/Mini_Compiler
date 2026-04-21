@@ -1,0 +1,93 @@
+--- Token Stream ---
+Line6: Col5 error: @ not recognized
+Line8: Col5 error: # not recognized
+Line4: Col1 KEYWORD int
+Line4: Col5 IDENTIFIER main
+Line4: Col9 DELIM (
+Line4: Col10 DELIM )
+Line4: Col12 DELIM {
+Line5: Col5 KEYWORD int
+Line5: Col9 IDENTIFIER x
+Line5: Col11 ASSIGN_OP =
+Line5: Col13 INT_CONST 5
+Line5: Col14 DELIM ;
+Line7: Col5 KEYWORD int
+Line7: Col9 IDENTIFIER y
+Line7: Col11 ASSIGN_OP =
+Line7: Col13 INT_CONST 10
+Line7: Col15 DELIM ;
+Line9: Col5 KEYWORD return
+Line9: Col12 IDENTIFIER x
+Line9: Col13 DELIM ;
+Line10: Col1 DELIM }
+
+--- Parse Tree ---
+program
++-- decl_list
+    +-- decl
+        +-- func_decl
+            +-- type_spec
+            |   +-- int
+            +-- IDENTIFIER(main)
+            +-- (
+            +-- )
+            +-- compound_stmt
+                +-- {
+                +-- local_decls
+                |   +-- var_decl
+                |   |   +-- type_spec
+                |   |   |   +-- int
+                |   |   +-- IDENTIFIER(x)
+                |   |   +-- =
+                |   |   +-- expr
+                |   |   |   +-- simple_expr
+                |   |   |       +-- additive_expr
+                |   |   |           +-- term
+                |   |   |               +-- factor
+                |   |   |                   +-- INT_CONST(5)
+                |   |   +-- ;
+                |   +-- var_decl
+                |       +-- type_spec
+                |       |   +-- int
+                |       +-- IDENTIFIER(y)
+                |       +-- =
+                |       +-- expr
+                |       |   +-- simple_expr
+                |       |       +-- additive_expr
+                |       |           +-- term
+                |       |               +-- factor
+                |       |                   +-- INT_CONST(10)
+                |       +-- ;
+                +-- stmt_list
+                |   +-- stmt
+                |       +-- return_stmt
+                |           +-- return
+                |           +-- expr
+                |           |   +-- simple_expr
+                |           |       +-- additive_expr
+                |           |           +-- term
+                |           |               +-- factor
+                |           |                   +-- var
+                |           |                       +-- IDENTIFIER(x)
+                |           +-- ;
+                +-- }
+
+--- Symbol Table ---
+  Name                 Type         Scope Level
+  ------------------------------------------
+  main                 int          1
+  x                    int          2
+  y                    int          2
+
+--- Semantic Errors / Warnings ---
+  None
+
+--- Summary ---
+  Tokens:           19
+  Lexical errors:   2
+  Syntax errors:    0
+  Semantic errors:  0
+  Warnings:         0
+  Total errors:     2
+
+  RESULT: PASS

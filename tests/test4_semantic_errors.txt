@@ -1,0 +1,11 @@
+// Test 4: Semantic errors
+// Demonstrates all three required semantic checks:
+//   1. Type mismatch warning  — int variable assigned a String constant
+//   2. Undeclared variable    — using z before declaring it
+//   3. Duplicate declaration  — declaring x twice in the same scope
+int main() {
+    int x = "hello";
+    int y = z + 1;
+    int x = 10;
+    return 0;
+}

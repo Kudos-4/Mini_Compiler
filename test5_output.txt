@@ -1,0 +1,224 @@
+--- Token Stream ---
+Line4: Col1 KEYWORD int
+Line4: Col5 IDENTIFIER main
+Line4: Col9 DELIM (
+Line4: Col10 DELIM )
+Line4: Col12 DELIM {
+Line5: Col5 KEYWORD int
+Line5: Col9 IDENTIFIER i
+Line5: Col11 ASSIGN_OP =
+Line5: Col13 INT_CONST 0
+Line5: Col14 DELIM ;
+Line6: Col5 KEYWORD int
+Line6: Col9 IDENTIFIER sum
+Line6: Col13 ASSIGN_OP =
+Line6: Col15 INT_CONST 0
+Line6: Col16 DELIM ;
+Line7: Col5 KEYWORD while
+Line7: Col11 DELIM (
+Line7: Col12 IDENTIFIER i
+Line7: Col14 REL_OP <
+Line7: Col16 INT_CONST 10
+Line7: Col18 DELIM )
+Line7: Col20 DELIM {
+Line8: Col9 IDENTIFIER sum
+Line8: Col13 ASSIGN_OP =
+Line8: Col15 IDENTIFIER sum
+Line8: Col19 ARITH_OP +
+Line8: Col21 IDENTIFIER i
+Line8: Col22 DELIM ;
+Line9: Col9 IDENTIFIER i
+Line9: Col11 ASSIGN_OP =
+Line9: Col13 IDENTIFIER i
+Line9: Col15 ARITH_OP +
+Line9: Col17 INT_CONST 1
+Line9: Col18 DELIM ;
+Line10: Col5 DELIM }
+Line11: Col5 KEYWORD if
+Line11: Col8 DELIM (
+Line11: Col9 IDENTIFIER sum
+Line11: Col13 REL_OP >
+Line11: Col15 INT_CONST 40
+Line11: Col17 DELIM )
+Line11: Col19 DELIM {
+Line12: Col9 KEYWORD return
+Line12: Col16 INT_CONST 1
+Line12: Col17 DELIM ;
+Line13: Col5 DELIM }
+Line13: Col7 KEYWORD else
+Line13: Col12 DELIM {
+Line14: Col9 KEYWORD return
+Line14: Col16 INT_CONST 0
+Line14: Col17 DELIM ;
+Line15: Col5 DELIM }
+Line16: Col1 DELIM }
+
+--- Parse Tree ---
+program
++-- decl_list
+    +-- decl
+        +-- func_decl
+            +-- type_spec
+            |   +-- int
+            +-- IDENTIFIER(main)
+            +-- (
+            +-- )
+            +-- compound_stmt
+                +-- {
+                +-- local_decls
+                |   +-- var_decl
+                |   |   +-- type_spec
+                |   |   |   +-- int
+                |   |   +-- IDENTIFIER(i)
+                |   |   +-- =
+                |   |   +-- expr
+                |   |   |   +-- simple_expr
+                |   |   |       +-- additive_expr
+                |   |   |           +-- term
+                |   |   |               +-- factor
+                |   |   |                   +-- INT_CONST(0)
+                |   |   +-- ;
+                |   +-- var_decl
+                |       +-- type_spec
+                |       |   +-- int
+                |       +-- IDENTIFIER(sum)
+                |       +-- =
+                |       +-- expr
+                |       |   +-- simple_expr
+                |       |       +-- additive_expr
+                |       |           +-- term
+                |       |               +-- factor
+                |       |                   +-- INT_CONST(0)
+                |       +-- ;
+                +-- stmt_list
+                |   +-- stmt
+                |   |   +-- while_stmt
+                |   |       +-- while
+                |   |       +-- (
+                |   |       +-- expr
+                |   |       |   +-- simple_expr
+                |   |       |       +-- additive_expr
+                |   |       |       |   +-- term
+                |   |       |       |       +-- factor
+                |   |       |       |           +-- var
+                |   |       |       |               +-- IDENTIFIER(i)
+                |   |       |       +-- <
+                |   |       |       +-- additive_expr
+                |   |       |           +-- term
+                |   |       |               +-- factor
+                |   |       |                   +-- INT_CONST(10)
+                |   |       +-- )
+                |   |       +-- compound_stmt
+                |   |           +-- {
+                |   |           +-- local_decls
+                |   |           |   +-- epsilon
+                |   |           +-- stmt_list
+                |   |           |   +-- stmt
+                |   |           |   |   +-- expr_stmt
+                |   |           |   |       +-- expr
+                |   |           |   |       |   +-- lvalue
+                |   |           |   |       |   |   +-- IDENTIFIER(sum)
+                |   |           |   |       |   +-- =
+                |   |           |   |       |   +-- expr
+                |   |           |   |       |       +-- simple_expr
+                |   |           |   |       |           +-- additive_expr
+                |   |           |   |       |               +-- term
+                |   |           |   |       |               |   +-- factor
+                |   |           |   |       |               |       +-- var
+                |   |           |   |       |               |           +-- IDENTIFIER(sum)
+                |   |           |   |       |               +-- +
+                |   |           |   |       |               +-- term
+                |   |           |   |       |                   +-- factor
+                |   |           |   |       |                       +-- var
+                |   |           |   |       |                           +-- IDENTIFIER(i)
+                |   |           |   |       +-- ;
+                |   |           |   +-- stmt
+                |   |           |       +-- expr_stmt
+                |   |           |           +-- expr
+                |   |           |           |   +-- lvalue
+                |   |           |           |   |   +-- IDENTIFIER(i)
+                |   |           |           |   +-- =
+                |   |           |           |   +-- expr
+                |   |           |           |       +-- simple_expr
+                |   |           |           |           +-- additive_expr
+                |   |           |           |               +-- term
+                |   |           |           |               |   +-- factor
+                |   |           |           |               |       +-- var
+                |   |           |           |               |           +-- IDENTIFIER(i)
+                |   |           |           |               +-- +
+                |   |           |           |               +-- term
+                |   |           |           |                   +-- factor
+                |   |           |           |                       +-- INT_CONST(1)
+                |   |           |           +-- ;
+                |   |           +-- }
+                |   +-- stmt
+                |       +-- if_stmt
+                |           +-- if
+                |           +-- (
+                |           +-- expr
+                |           |   +-- simple_expr
+                |           |       +-- additive_expr
+                |           |       |   +-- term
+                |           |       |       +-- factor
+                |           |       |           +-- var
+                |           |       |               +-- IDENTIFIER(sum)
+                |           |       +-- >
+                |           |       +-- additive_expr
+                |           |           +-- term
+                |           |               +-- factor
+                |           |                   +-- INT_CONST(40)
+                |           +-- )
+                |           +-- compound_stmt
+                |           |   +-- {
+                |           |   +-- local_decls
+                |           |   |   +-- epsilon
+                |           |   +-- stmt_list
+                |           |   |   +-- stmt
+                |           |   |       +-- return_stmt
+                |           |   |           +-- return
+                |           |   |           +-- expr
+                |           |   |           |   +-- simple_expr
+                |           |   |           |       +-- additive_expr
+                |           |   |           |           +-- term
+                |           |   |           |               +-- factor
+                |           |   |           |                   +-- INT_CONST(1)
+                |           |   |           +-- ;
+                |           |   +-- }
+                |           +-- else
+                |           +-- compound_stmt
+                |               +-- {
+                |               +-- local_decls
+                |               |   +-- epsilon
+                |               +-- stmt_list
+                |               |   +-- stmt
+                |               |       +-- return_stmt
+                |               |           +-- return
+                |               |           +-- expr
+                |               |           |   +-- simple_expr
+                |               |           |       +-- additive_expr
+                |               |           |           +-- term
+                |               |           |               +-- factor
+                |               |           |                   +-- INT_CONST(0)
+                |               |           +-- ;
+                |               +-- }
+                +-- }
+
+--- Symbol Table ---
+  Name                 Type         Scope Level
+  ------------------------------------------
+  main                 int          1
+  i                    int          2
+  sum                  int          2
+
+--- Semantic Errors / Warnings ---
+  None
+
+--- Summary ---
+  Tokens:           53
+  Lexical errors:   0
+  Syntax errors:    0
+  Semantic errors:  0
+  Warnings:         0
+  Total errors:     0
+
+  RESULT: PASS

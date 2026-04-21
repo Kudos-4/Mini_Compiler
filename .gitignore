@@ -1,0 +1,51 @@
+### IntelliJ IDEA ###
+out/
+!**/src/main/**/out/
+!**/src/test/**/out/
+
+### Eclipse ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+bin/
+!**/src/main/**/bin/
+!**/src/test/**/bin/
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+### VS Code ###
+.vscode/
+
+### Mac OS ###
+.DS_Store
+### Project-specific ###
+# IntelliJ project file
+*.iml
+
+# LaTeX build artifacts
+ClaudeCodeReport.aux
+ClaudeCodeReport.log
+ClaudeCodeReport.out
+ClaudeCodeReport.toc
+ClaudeCodeReport.pdf
+
+# Screenshots and requirement PDFs
+*.jpg
+*.png
+*.pdf
+
+# Compiled Java bytecode
+*.class
+
+# Python
+__pycache__/
+*.pyc

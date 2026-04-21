@@ -1,0 +1,41 @@
+--- Token Stream ---
+Line4: Col1 KEYWORD int
+Line4: Col5 IDENTIFIER main
+Line4: Col9 DELIM (
+Line4: Col10 DELIM )
+Line4: Col12 DELIM {
+Line5: Col5 KEYWORD int
+Line5: Col9 IDENTIFIER x
+Line5: Col11 ASSIGN_OP =
+Line5: Col13 INT_CONST 5
+Line6: Col5 KEYWORD int
+Line6: Col9 IDENTIFIER y
+Line6: Col11 ASSIGN_OP =
+Line6: Col13 INT_CONST 10
+Line6: Col14 DELIM ;
+Line7: Col5 KEYWORD return
+Line7: Col12 IDENTIFIER x
+Line7: Col14 ARITH_OP +
+Line7: Col16 IDENTIFIER y
+Line8: Col1 DELIM }
+
+--- Parse Tree ---
+(parse tree unavailable due to syntax errors)
+
+Syntax errors reported during parsing:
+  Line6: Col5 syntax error: expected ';' but found 'int'
+  Line8: Col1 syntax error: expected ';' but found '}'
+
+--- Symbol Table ---
+  (partial — populated up to first error)
+
+--- Semantic Errors / Warnings ---
+  None
+
+--- Summary ---
+  Tokens:           19
+  Lexical errors:   0
+  Syntax errors:    1
+  Semantic errors:  0
+  Warnings:         0
+  Total errors:     1

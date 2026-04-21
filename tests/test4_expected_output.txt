@@ -1,0 +1,70 @@
+--- Token Stream ---
+Line6: Col1 KEYWORD int
+Line6: Col5 IDENTIFIER main
+Line6: Col9 DELIM (
+Line6: Col10 DELIM )
+Line6: Col12 DELIM {
+Line7: Col5 KEYWORD int
+Line7: Col9 IDENTIFIER x
+Line7: Col11 ASSIGN_OP =
+Line7: Col13 STRING_CONST "hello"
+Line7: Col20 DELIM ;
+Line8: Col5 KEYWORD int
+Line8: Col9 IDENTIFIER y
+Line8: Col11 ASSIGN_OP =
+Line8: Col13 IDENTIFIER z
+Line8: Col15 ARITH_OP +
+Line8: Col17 INT_CONST 1
+Line8: Col18 DELIM ;
+Line9: Col5 KEYWORD int
+Line9: Col9 IDENTIFIER x
+Line9: Col11 ASSIGN_OP =
+Line9: Col13 INT_CONST 10
+Line9: Col14 DELIM ;
+Line10: Col5 KEYWORD return
+Line10: Col12 INT_CONST 0
+Line10: Col13 DELIM ;
+Line11: Col1 DELIM }
+
+--- Parse Tree ---
+program
+└── decl_list
+    └── decl
+        └── func_decl
+            ├── type_spec
+            │   └── int
+            ├── IDENTIFIER(main)
+            ├── (
+            ├── )
+            └── compound_stmt
+                ├── {
+                ├── local_decls
+                │   ├── var_decl  (int x = "hello")
+                │   ├── var_decl  (int y = z + 1)
+                │   └── var_decl  (int x = 10)
+                ├── stmt_list
+                │   └── stmt
+                │       └── return_stmt
+                └── }
+
+--- Symbol Table ---
+  Name                 Type         Scope Level
+  ------------------------------------------
+  main                 int          1
+  x                    int          2
+  y                    int          2
+
+  (second declaration of x is rejected due to duplicate error)
+
+--- Semantic Errors / Warnings ---
+  ERROR:   Line7: Col9 type mismatch warning: assigning String constant to int variable 'x'
+  ERROR:   Line8: Col13 semantic error: undeclared variable 'z'
+  ERROR:   Line9: Col9 semantic error: duplicate declaration of 'x' in current scope
+
+--- Summary ---
+  Tokens:           26
+  Lexical errors:   0
+  Syntax errors:    0
+  Semantic errors:  2
+  Warnings:         1
+  Total errors:     2
